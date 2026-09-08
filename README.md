@@ -15,6 +15,29 @@ Example run:
 
 `time sh run.sh ./examples/nars_tuffy.metta`
 
+### Gemini API
+
+The LLM helper library supports Gemini through the `GEMINI_API_KEY`
+environment variable:
+
+```metta
+!(import! &self (library lib_llm))
+!(useGemini gemini-2.5-flash "Explain PeTTa in one sentence.")
+```
+
+Run a MeTTa file that uses Gemini with:
+
+```bash
+GEMINI_API_KEY=... sh run.sh ./path/to/file.metta
+```
+
+For MeTTaClaw, select Gemini for both chat and memory embeddings if you only
+want to provide a Gemini key:
+
+```bash
+GEMINI_API_KEY=... sh run.sh run.metta provider=Gemini LLM=gemini-2.5-flash embeddingprovider=Gemini
+```
+
 ### MORK and FAISS spaces
 
 If MORK and FAISS is installed, execute `sh build.sh` to support MORK-based atom spaces and FAISS-based atom-vector spaces.
